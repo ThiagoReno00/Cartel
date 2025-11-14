@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartel de Los Soles - Infográfico</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #8b0000 0%, #dc143c 100%);
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(220, 20, 60, 0.4);
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nivel {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(255, 107, 107, 0.3);
+        }
+
+        .status {
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .status.ativo {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+        }
+
+        .status.preso {
+            background: linear-gradient(135deg, #f44336 0%, #e53935 100%);
+            box-shadow: 0 4px 10px rgba(244, 67, 54, 0.3);
+        }
+
+        .status.foragido {
+            background: linear-gradient(135deg, #ff9800 0%, #fb8c00 100%);
+            box-shadow: 0 4px 10px rgba(255, 152, 0, 0.3);
+        }
+
+        .card-content {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .foto-perfil {
+            width: 120px;
+            height: 120px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            flex-shrink: 0;
+        }
+
+        .info-principal {
+            flex: 1;
+        }
+
+        .nome {
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .cargo {
+            font-size: 18px;
+            color: #ffd700;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .info-item {
+            margin-bottom: 15px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border-left: 4px solid #dc143c;
+        }
+
+        .info-label {
+            font-size: 15px;
+            color: #bbb;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .recompensa {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #000;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 20px 0;
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .recompensa-label {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .recompensa-valor {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .fatos {
+            background: rgba(220, 20, 60, 0.1);
+            border-left: 4px solid #dc143c;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .fatos-item {
+            font-size: 16px;
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .fatos-item:before {
+            content: "•";
+            position: absolute;
+            left: 5px;
+            color: #dc143c;
+            font-size: 20px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 40px 0 20px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #8b0000 0%, #dc143c 100%);
+            border-radius: 10px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .download-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #dc143c 0%, #8b0000 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(220, 20, 60, 0.4);
+            z-index: 1000;
+        }
+
+        .download-btn:active {
+            transform: scale(0.95);
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            .download-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔴 CARTEL DE LOS SOLES</h1>
+            <p>Infográfico dos principais Integrantes, Estrutura e Recompensas (Nov/2025)</p>
+        </div>
+
+        <!-- LIDERANÇA MÁXIMA -->
+        <div class="section-title">👑 Liderança Máxima</div>
+
+        <!-- Nicolás Maduro -->
+        <div class="card">
+            <div class="card-header">
+                <div class="nivel">Nível 1</div>
+                <div class="status ativo">ATIVO</div>
+            </div>
+            
+            <div class="card-content">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7iUTr7kIdgqoOrzqgeqLeG0ilQUT4igQio9Bqjq1Y1B5jJjaRdJ_Wytuh1Sardm0iA0dVk2NmkTAucOKMdEZvCZpsXqNU-v4O3EhWvJY&s=10" alt="Nicolás Maduro" class="foto-perfil" onerror="this.src='https://via.placeholder.com/120x120/8b0000/ffffff?text=NM'">
+                <div class="info-principal">
+                    <div class="nome">Nicolás Maduro Moros</div>
+                    <div class="cargo">Líder Político (Chefe de Estado)</div>
+                </div>
+            </div>
+
+            <div class="recompensa">
+                <div class="recompensa-label">💰 RECOMPENSA EUA</div>
+                <div class="recompensa-valor">$50,000,000</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Patente</div>
+                <div class="info-value">Chefe de Estado</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Mandados</div>
+                <div class="info-value">EUA (Narcoterrorismo)</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Áreas de Atuação</div>
+                <div class="info-value">Drogas | Militar | Governo</div>
+            </div>
+
+            <div class="fatos">
+                <div class="fatos-item">Presidente da Assembleia Constituinte</div>
+                <div class="fatos-item">Indiciado por narcoterrorismo</div>
+                <div class="fatos-item">Recompensa de $50M (maior do programa)</div>
+                <div class="fatos-item">Sancionado OFAC (Líder do Cartel)</div>
+            </div>
+        </div>
+
+        <!-- ALTO ESCALÃO -->
+        <div class="section-title">⚡ Alto Escalão Político/Militar</div>
+
+        <!-- Diosdado Cabello -->
+        <div class="card">
+            <div class="card-header">
+                <div class="nivel">Nível 2</div>
+                <div class="status ativo">ATIVO</div>
+            </div>
+            
+            <div class="card-content">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKVdBmfNUVXCyd5DcmbvNVEqUhCFZDo6vko4nvhDcqUsq3FFexKSe1Wuz-6Q8HZupBwZ79ng7uL8ywqKbsgQtxDAl6QhAAwKzs6VuXYQ&s=10" alt="Diosdado Cabello" class="foto-perfil" onerror="this.src='https://via.placeholder.com/120x120/8b0000/ffffff?text=DC'">
+                <div class="info-principal">
+                    <div class="nome">Diosdado Cabello Rondón</div>
+                    <div class="cargo">Alto Escalão (No. 2)</div>
+                </div>
+            </div>
+
+            <div class="recompensa">
+                <div class="recompensa-label">💰 RECOMPENSA EUA</div>
+                <div class="recompensa-valor">$25,000,000</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Patente</div>
+                <div class="info-value">Militar do Exército</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Mandados</div>
+                <div class="info-value">EUA (Narcoterrorismo)</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Áreas de Atuação</div>
+                <div class="info-value">Drogas | Governo | Corrupção</div>
+            </div>
+        </div>
+
+        <!-- Vladimir Padrino López -->
+        <div class="card">
+            <div class="card-header">
+                <div class="nivel">Nível 2</div>
+                <div class="status ativo">ATIVO</div>
+            </div>
+            
+            <div class="card-content">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVr5dN6ffWmBTtPbM125ws5XB44wwt6AK_NH5YXOHdobNkjCyryxw_TNNn5p6Wt3j4Uklb4OSjYFssWMoxK1Ani_ZGOwWGCaJri60Ykw&s=10" alt="Vladimir Padrino López" class="foto-perfil" onerror="this.src='https://via.placeholder.com/120x120/8b0000/ffffff?text=VP'">
+                <div class="info-principal">
+                    <div class="nome">Vladimir Padrino López</div>
+                    <div class="cargo">Ministro da Defesa</div>
+                </div>
+            </div>
+
+            <div class="recompensa">
+                <div class="recompensa-label">💰 RECOMPENSA EUA</div>
+                <div class="recompensa-valor">$15,000,000</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Patente</div>
+                <div class="info-value">General em Chefe</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Mandados</div>
+                <div class="info-value">EUA (Narcoterrorismo)</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Áreas de Atuação</div>
+                <div class="info-value">Drogas | Militar | Governo</div>
+            </div>
+
+            <div class="fatos">
+                <div class="fatos-item">Chefe das Forças Armadas</div>
+                <div class="fatos-item">Controla rotas de tráfico</div>
+            </div>
+        </div>
+
+        <!-- FIGURAS CHAVE / JUDICIAL -->
+        <div class="section-title">⚖️ Figuras Chave / Judicial</div>
+
+        <!-- Maikel Moreno -->
+        <div class="card">
+            <div class="card-header">
+                <div class="nivel">Nível 3</div>
+                <div class="status foragido">FORAGIDO</div>
+            </div>
+            
+            <div class="card-content">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTl07WejCsmMCTtM7ADBBysT15_Q2mcc4VRydHoodBYvCkUxfAcqZ-S1GuLBuiH-BnEIm51Xb9GvBKCPTrvUnmu20szEFVkYR46gHxI0w&s=10" alt="Maikel Moreno" class="foto-perfil" onerror="this.src='https://via.placeholder.com/120x120/ff9800/ffffff?text=MM'">
+                <div class="info-principal">
+                    <div class="nome">Maikel Moreno Pérez</div>
+                    <div class="cargo">Ex-Presidente do Tribunal Supremo</div>
+                </div>
+            </div>
+
+            <div class="recompensa">
+                <div class="recompensa-label">💰 RECOMPENSA EUA</div>
+                <div class="recompensa-valor">$5,000,000</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Mandados</div>
+                <div class="info-value">EUA (Corrupção)</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Áreas de Atuação</div>
+                <div class="info-value">Corrupção | Lavagem de Dinheiro</div>
+            </div>
+
+            <div class="fatos">
+                <div class="fatos-item">Acusado de aceitar subornos para influenciar decisões judiciais</div>
+            </div>
+        </div>
+
+        <!-- Tareck El Aissami -->
+        <div class="card">
+            <div class="card-header">
+                <div class="nivel">Nível 3</div>
+                <div class="status preso">PRESO</div>
+            </div>
+            
+            <div class="card-content">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSS2fJCPDHLszmZNFhKuPvUYI9mIC1D3ZnkMYZovB9tu0kyaV1XwAi3rUAkcGTtUrvecjZjuiTdMhT64WnJ2EEx3Nu97gi0qkUGsRBj6X0&s=10" alt="Tareck El Aissami" class="foto-perfil">
+                <div class="info-principal">
+                    <div class="nome">Tareck El Aissami</div>
+                    <div class="cargo">Ex-Ministro do Petróleo</div>
+                </div>
+            </div>
+
+            <div class="recompensa">
+                <div class="recompensa-label">💰 RECOMPENSA EUA</div>
+                <div class="recompensa-valor">$10,000,000</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Mandados</div>
+                <div class="info-value">EUA (Narcotráfico)</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Áreas de Atuação</div>
+                <div class="info-value">Drogas | Finanças | Petróleo</div>
+            </div>
+
+            <div class="fatos">
+                <div class="fatos-item">Preso pelo regime por corrupção em Abril/2024</div>
+                <div class="fatos-item">Sancionado por narcotráfico em 2017</div>
+            </div>
+        </div>
+
+        <!-- LIDERANÇA OPERACIONAL -->
+        <div class="section-title">🎖️ Liderança Operacional / Ex-militares</div>
+
+        <!-- Hugo Carvajal -->
+        <div class="card">
+            <div class="card-header">
+                <div class="nivel">Nível 4</div>
+                <div class="status preso">PRESO</div>
+            </div>
+            
+            <div class="card-content">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/43/Hugo-Carvajal-Barrios.jpg" alt="Hugo Carvajal" class="foto-perfil">
+                <div class="info-principal">
+                    <div class="nome">Hugo Carvajal Barrios</div>
+                    <div class="cargo">Ex-Diretor de Inteligência Militar</div>
+                </div>
+            </div>
+
+            <div class="recompensa">
+                <div class="recompensa-label">💰 RECOMPENSA EUA</div>
+                <div class="recompensa-valor">$10,000,000</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Patente</div>
+                <div class="info-value">General</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Mandados</div>
+                <div class="info-value">EUA (Narcoterrorismo)</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Áreas de Atuação</div>
+                <div class="info-value">Drogas | Militar</div>
+            </div>
+
+            <div class="fatos">
+                <div class="fatos-item">Extraditado da Espanha para os EUA (2023)</div>
+            </div>
+        </div>
+
+        <!-- Clíver Alcalá -->
+        <div class="card">
+            <div class="card-header">
+                <div class="nivel">Nível 4</div>
+                <div class="status preso">PRESO</div>
+            </div>
+            
+            <div class="card-content">
+                <img src="https://www.state.gov/wp-content/uploads/2020/03/image1-1.jpg" alt="Clíver Alcalá" class="foto-perfil">
+                <div class="info-principal">
+                    <div class="nome">Clíver Alcalá Cordones</div>
+                    <div class="cargo">Ex-General</div>
+                </div>
+            </div>
+
+            <div class="recompensa">
+                <div class="recompensa-label">💰 RECOMPENSA EUA</div>
+                <div class="recompensa-valor">$10,000,000</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Patente</div>
+                <div class="info-value">General</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Mandados</div>
+                <div class="info-value">EUA (Narcoterrorismo)</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Áreas de Atuação</div>
+                <div class="info-value">Drogas | Militar</div>
+            </div>
+
+            <div class="fatos">
+                <div class="fatos-item">Condenado nos EUA por apoio material à FARC (2024)</div>
+            </div>
+        </div>
+
+    </div>
+
+    <button class="download-btn" id="pdfBtn">📄 SALVAR PDF</button>
+
+    <script>
+        document.getElementById('pdfBtn').addEventListener('click', function() {
+            // Usa a função nativa de impressão do navegador
+            // Que permite salvar como PDF
+            window.print();
+        });
+    </script>
+</body>
+</html>
